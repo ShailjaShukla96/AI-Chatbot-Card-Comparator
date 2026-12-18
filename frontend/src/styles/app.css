@@ -1,16 +1,25 @@
 /* Design tokens. One place to change colors, spacing, and radii. */
 :root {
+  /* Page: dark chocolate. */
+  --page-top: #2b1d16;
+  --page-mid: #3b261c;
+  --page-bottom: #1f140f;
+  --heading-on-dark: #f8ede3;
+  --text-on-dark: #e7d7c9;
+  /* Content cards stay light for readability. */
   --bg: #f4f6fa;
-  --surface: #ffffff;
-  --surface-muted: #f8fafc;
+  --surface: #fff8f2;
+  --surface-muted: #faf3ec;
   --text: #1b2433;
   --text-muted: #56627a;
-  --border: #dde3ec;
-  --primary: #1c4fa8;
-  --primary-hover: #163f86;
+  --border: #e6d5c6;
+  --input-border: #c9a88a;
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
   --primary-soft: #e8f0fc;
   --accent-green: #1d7a4a;
   --accent-red: #b3261e;
+  --accent-red-on-dark: #fca5a5;
   --warn-bg: #fff6df;
   --warn-border: #e6c461;
   --radius: 10px;
@@ -21,50 +30,26 @@
   --space-4: 16px;
   --space-5: 24px;
   --space-6: 32px;
-  --focus: 0 0 0 3px rgba(28, 79, 168, 0.35);
+  /* Focus ring: cream inner ring plus blue outer ring, visible on both dark and light surfaces. */
+  --focus: 0 0 0 2px #f8ede3, 0 0 0 5px #1d4ed8;
 }
 
 * { box-sizing: border-box; }
 
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
 body {
   margin: 0;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  color: var(--text);
+  color: var(--text-on-dark);
   line-height: 1.5;
-  /* Multi-layer background: soft diagonal wash plus faint warm and cool glows. */
-  background:
-    radial-gradient(1000px 420px at 85% -10%, rgba(179, 38, 30, 0.06), transparent 70%),
-    radial-gradient(900px 400px at 0% 0%, rgba(29, 122, 74, 0.07), transparent 70%),
-    linear-gradient(160deg, #f7f9fc 0%, #eef2f8 55%, #f5f1f4 100%);
+  background: linear-gradient(180deg, var(--page-top) 0%, var(--page-mid) 50%, var(--page-bottom) 100%);
   background-attachment: fixed;
-  min-height: 100vh;
-  position: relative;
   overflow-x: hidden;
-}
-
-/* Decorative glow shapes, fixed behind the content. Very light and non-interactive. */
-body::before,
-body::after {
-  content: '';
-  position: fixed;
-  z-index: -1;
-  pointer-events: none;
-  border-radius: 50%;
-  filter: blur(60px);
-}
-body::before {
-  width: 420px;
-  height: 420px;
-  top: -140px;
-  right: -120px;
-  background: rgba(28, 79, 168, 0.10);
-}
-body::after {
-  width: 360px;
-  height: 360px;
-  bottom: -160px;
-  left: -120px;
-  background: rgba(29, 122, 74, 0.08);
 }
 
 main {
@@ -78,6 +63,7 @@ h1 {
   font-weight: 700;
   letter-spacing: -0.01em;
   margin: 0 0 var(--space-4);
+  color: var(--heading-on-dark);
 }
 
 h2 { font-size: 1.15rem; font-weight: 650; margin: 0 0 var(--space-3); }
@@ -92,6 +78,7 @@ p { margin: 0; }
   align-items: center;
   gap: var(--space-2);
   background: var(--warn-bg);
+  color: var(--text);
   border: 1px solid var(--warn-border);
   border-left-width: 4px;
   border-radius: var(--radius);
@@ -100,23 +87,18 @@ p { margin: 0; }
   font-size: 0.95rem;
 }
 
-/* Surfaces: cards and panels with depth. */
+/* Surfaces: light cards and panels with depth. Text inside them is dark. */
 .panel,
 .card,
 .compare {
   background: var(--surface);
+  color: var(--text);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: var(--space-5);
   margin-bottom: var(--space-4);
   box-shadow: var(--shadow);
   transition: box-shadow 0.2s ease, transform 0.2s ease;
-}
-
-.panel,
-.card,
-.compare {
-  border-color: #cfd7e3;
 }
 
 .card {
@@ -153,19 +135,19 @@ p { margin: 0; }
   margin-top: var(--space-4);
 }
 .interest-btn {
-  background: #1f63d6;
+  background: var(--primary);
   color: #fff;
-  border: 1px solid #1f63d6;
+  border: 1px solid var(--primary);
   padding: 9px 20px;
   box-shadow: 0 1px 2px rgba(20, 60, 150, 0.25);
 }
 .interest-btn:hover:not(:disabled) {
-  background: #1a52b5;
-  border-color: #1a52b5;
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
 }
 .interest-btn[aria-pressed='true'] {
-  background: #164a9e;
-  border-color: #164a9e;
+  background: #1e3a8a;
+  border-color: #1e3a8a;
 }
 .interest-btn[aria-pressed='true']::before {
   content: '✓ ';
@@ -219,13 +201,13 @@ select {
   font-weight: 400;
   color: var(--text);
   background: var(--surface);
-  border: 1px solid #c3ccd9;
+  border: 1px solid var(--input-border);
   border-radius: 8px;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 input::placeholder { color: #8a94a8; }
 input:hover,
-select:hover { border-color: #9aa6ba; }
+select:hover { border-color: #a9855f; }
 input:focus-visible,
 select:focus-visible,
 button:focus-visible,
@@ -269,9 +251,11 @@ button.secondary {
 }
 button.secondary:hover:not(:disabled) { background: var(--primary-soft); }
 
-/* Feedback messages. */
+/* Feedback messages. Inside cards: dark text. Directly on the page: light text. */
 .error { color: var(--accent-red); font-weight: 500; margin-top: var(--space-3); }
 [role='status'] { color: var(--text-muted); margin-top: var(--space-3); }
+main > .error { color: var(--accent-red-on-dark); }
+main > [role='status'] { color: var(--text-on-dark); }
 .muted { color: var(--text-muted); font-size: 0.92rem; }
 
 /* Result cards. */

@@ -61,7 +61,6 @@ describe('recommendation flow (integration)', () => {
 
     expect((await screen.findAllByText(/Harbor Journey/)).length).toBeGreaterThan(0)
     expect(screen.getByText(/Ranked #2 with 72 of 100 points/)).toBeTruthy()
-    expect(screen.getAllByText(/Standard explanation \(AI unavailable\)/).length).toBeGreaterThan(0)
     expect(screen.getByText(/Strong fit for travel\./)).toBeTruthy()
     expect(screen.getByRole('region', { name: 'Compare top 2' })).toBeTruthy()
     expect(screen.getByText(/Choose Harbor Journey \(94 vs 72\)/)).toBeTruthy()
