@@ -65,7 +65,7 @@ describe('recommendation flow (integration)', () => {
     expect(screen.getByText(/Strong fit for travel\./)).toBeTruthy()
     expect(screen.getByRole('region', { name: 'Compare top 2' })).toBeTruthy()
     expect(screen.getByText(/Choose Harbor Journey \(94 vs 72\)/)).toBeTruthy()
-    expect(screen.getByText('Demo only. Not financial advice.')).toBeTruthy()
+    expect(screen.getByText('Not intended to influence any financial decision. The final choice is up to the customer.')).toBeTruthy()
 
     const recommendCall = fetchMock.mock.calls.find((call) => call[0] === '/api/recommend')
     expect(recommendCall).toBeDefined()

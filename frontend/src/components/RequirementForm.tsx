@@ -59,24 +59,26 @@ export function RequirementForm({ onSubmit, busy }: RequirementFormProps) {
         <h2>Your profile</h2>
         <button type="button" className="secondary" onClick={loadDemo}>Load demo values</button>
       </div>
-      <label>Income (₹ per year)
-        <input type="number" min="0" inputMode="numeric" placeholder="e.g. 70000"
-          value={income} onChange={(e) => setIncome(e.target.value)} />
-      </label>
-      <label>Monthly spend (₹)
-        <input type="number" min="0" inputMode="numeric" placeholder="e.g. 25000"
-          value={monthlySpend} onChange={(e) => setMonthlySpend(e.target.value)} />
-      </label>
-      <label>Spend focus
-        <select value={spendFocus} onChange={(e) => setSpendFocus(e.target.value as SpendCategory | '')}>
-          <option value="" disabled>Choose a category</option>
-          {SPEND_CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
-        </select>
-      </label>
-      <label>Annual fee limit (₹)
-        <input type="number" min="0" inputMode="numeric" placeholder="e.g. 1000"
-          value={feeLimit} onChange={(e) => setFeeLimit(e.target.value)} />
-      </label>
+      <div className="form-grid">
+        <label>Income (₹ per year)
+          <input type="number" min="0" inputMode="numeric" placeholder="e.g. 70000"
+            value={income} onChange={(e) => setIncome(e.target.value)} />
+        </label>
+        <label>Monthly spend (₹)
+          <input type="number" min="0" inputMode="numeric" placeholder="e.g. 25000"
+            value={monthlySpend} onChange={(e) => setMonthlySpend(e.target.value)} />
+        </label>
+        <label>Spend focus
+          <select value={spendFocus} onChange={(e) => setSpendFocus(e.target.value as SpendCategory | '')}>
+            <option value="" disabled>Choose a category</option>
+            {SPEND_CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
+          </select>
+        </label>
+        <label>Annual fee limit (₹)
+          <input type="number" min="0" inputMode="numeric" placeholder="e.g. 1000"
+            value={feeLimit} onChange={(e) => setFeeLimit(e.target.value)} />
+        </label>
+      </div>
       <label className="checkbox">
         <input type="checkbox" checked={wantsLounge} onChange={(e) => setWantsLounge(e.target.checked)} />
         Airport lounge required?

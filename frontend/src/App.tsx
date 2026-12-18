@@ -9,7 +9,7 @@ export default function App() {
 
   return (
     <main>
-      <h1>AI Credit Card Recommender (Demo)</h1>
+      <h1>Credit Card Recommender Agent</h1>
       <Banner />
       {!flow.signedIn ? (
         <LoginForm onSubmit={flow.signIn} busy={flow.status === 'signingIn'} message={flow.message} />

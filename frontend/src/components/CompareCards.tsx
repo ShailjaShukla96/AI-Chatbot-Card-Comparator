@@ -1,5 +1,5 @@
 import type { RecommendationResult } from '../types/api'
-import { formatInr } from './RecommendationCard'
+import { formatInr, toRating } from './RecommendationCard'
 
 type Pair = [RecommendationResult, RecommendationResult]
 
@@ -41,7 +41,7 @@ export function oneLineRecommendation([a, b]: Pair): string {
 /** Side-by-side view of the top 2 results, built only from existing results. */
 export function CompareCards({ top }: { top: Pair }) {
   const rows: Array<{ label: string; value: (r: RecommendationResult) => string }> = [
-    { label: 'Overall score', value: (r) => `${r.score} / 100` },
+    { label: 'Rating', value: (r) => `${toRating(r.score).toFixed(1)} / 5` },
     { label: 'Annual fee', value: (r) => `${formatInr(r.card.annualFee)} (${r.breakdown.annualFee > 0 ? 'within your limit' : 'above your limit'})` },
     { label: 'Fit with your spend focus', value: (r) => spendLevel(r.breakdown.spendCategory) },
     { label: 'Preferred benefit', value: (r) => (r.breakdown.preferredBenefit > 0 ? 'Yes' : 'No') },
@@ -55,6 +55,7 @@ export function CompareCards({ top }: { top: Pair }) {
     <section aria-label="Compare top 2" className="compare">
       <h2>Compare top 2</h2>
       <p className="recommendation">{oneLineRecommendation(top)}</p>
+      <div className="table-wrap">
       <table>
         <thead>
           <tr>
@@ -71,6 +72,7 @@ export function CompareCards({ top }: { top: Pair }) {
           ))}
         </tbody>
       </table>
+      </div>
     </section>
   )
 }

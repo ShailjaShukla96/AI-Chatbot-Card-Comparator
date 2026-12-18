@@ -4,6 +4,10 @@ import com.student.cardadvisor.recommendation.model.RecommendationResult;
 import com.student.cardadvisor.recommendation.model.UserPreference;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.ai.chat.model.ChatModel;
@@ -20,6 +24,7 @@ public class ExplanationService {
     static final String SAFETY_LINE = "Demo recommendation only, not financial advice.";
     static final String STATUS_OK = "OK";
     static final String STATUS_FALLBACK = "FALLBACK";
+    static final long LLM_TIMEOUT_SECONDS = 10;
 
     private static final Logger log = LoggerFactory.getLogger(ExplanationService.class);
 
@@ -42,10 +47,24 @@ public class ExplanationService {
     private RecommendationResult withExplanation(UserPreference pref, RecommendationResult r) {
         String text = null;
         try {
-            text = normalize(chatModel.call(promptFactory.build(pref, r)));
+            // The provider SDK retries with backoff and can stall for minutes, so cap the wait.
+            String prompt = promptFactory.build(pref, r);
+            CompletableFuture<String> call = CompletableFuture.supplyAsync(() -> chatModel.call(prompt));
+            try {
+                text = normalize(call.get(LLM_TIMEOUT_SECONDS, TimeUnit.SECONDS));
+            } catch (TimeoutException ex) {
+                call.cancel(true);
+                log.warn("LLM explanation timed out for {} after {}s; using fallback", r.cardId(), LLM_TIMEOUT_SECONDS);
+            }
             if (text == null) {
                 log.warn("LLM returned an empty explanation for {}; using fallback", r.cardId());
             }
+        } catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
+        } catch (ExecutionException ex) {
+            Throwable cause = ex.getCause() == null ? ex : ex.getCause();
+            log.warn("LLM explanation failed for {}: {} {} | root cause: {}", r.cardId(),
+                    cause.getClass().getName(), redact(cause.getMessage()), rootCauseSummary(cause));
         } catch (RuntimeException ex) {
             // Log the exception type and a redacted provider message. Never log the prompt or any key.
             log.warn("LLM explanation failed for {}: {} {} | root cause: {}", r.cardId(),

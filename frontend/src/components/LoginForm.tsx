@@ -17,7 +17,7 @@ export function LoginForm({ onSubmit, busy, message }: LoginFormProps) {
 
   return (
     <form className="panel" onSubmit={handleSubmit}>
-      <h2>Sign in (demo account)</h2>
+      <h2>User sign in</h2>
       <label>
         Username
         <input value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="username" required />
