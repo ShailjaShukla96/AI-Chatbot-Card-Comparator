@@ -1,0 +1,682 @@
+AI CAPSTONE PROMPT PLAYBOOK (DETAILED, FROM EMPTY FOLDER)
+Project: AI Credit Card Recommender (Demo)
+Mode: Prompt-first implementation (SpecKit + skills + CLAUDE.md)
+Target: Localhost demo (no mandatory cloud CI/CD)
+
+================================================================================
+HOW TO USE THIS FILE
+================================================================================
+1) Open your AI coding assistant in an empty project folder.
+2) Run the prompts in order: Prompt 1, Prompt 2, Prompt 3...
+3) Do not skip checks. Each prompt includes a required validation.
+4) If a check fails, fix and re-run before moving to next prompt.
+5) Keep secrets in .env only. Never hardcode keys in tracked files.
+
+================================================================================
+OS COMPATIBILITY (WINDOWS + LINUX)
+================================================================================
+- This playbook is cross-platform and supports Windows VM and Linux/macOS.
+- When a prompt provides OS-specific commands, run only the block for your OS.
+- On Windows use PowerShell commands and run `run.bat`.
+- On Linux/macOS use shell commands and run `run.sh`.
+- Both `run.bat` and `run.sh` must be created in all cases.
+
+================================================================================
+ZERO-HALLUCINATION EXECUTION POLICY (MANDATORY)
+================================================================================
+- Do not guess missing requirements.
+- Do not invent file names, package names, APIs, env vars, or commands beyond this playbook.
+- If anything is ambiguous, ask a clarifying question before coding.
+- If a command fails, show the exact error and fix root cause; do not silently bypass.
+- Do not mark a step complete without running the listed check command.
+- If a dependency/version mismatch appears, stop and report before changing versions.
+- Never fabricate test results. Run real commands and report actual output summary.
+
+================================================================================
+PROJECT GOAL (FIXED)
+================================================================================
+Build a full-stack demo app that:
+- accepts user profile/preferences for credit cards,
+- computes eligibility and scores in backend deterministic logic,
+- uses an LLM only to explain the ranked result (not to calculate ranking),
+- shows ranked cards and compare view in React UI,
+- runs fully on localhost via one start script.
+
+================================================================================
+FIXED TECHNOLOGY CHOICES (DO NOT SUBSTITUTE)
+================================================================================
+- Backend: Java 21, Maven, Spring Boot 4.1.x, Spring AI 2.0.x
+- Frontend: React 19, TypeScript (strict), Vite
+- Data store (demo): JSON file (cards.json), loaded at startup
+- Auth: Demo login (in-memory user), no production-grade auth flows
+- LLM provider: configurable via env (Google OR Anthropic)
+- Spec workflow: SpecKit (constitution/spec/plan/tasks/analyze/converge)
+- Utility CLI: uv (for tool setup workflow)
+
+================================================================================
+REQUIRED FOLDER STRUCTURE (CREATE EXACTLY)
+================================================================================
+.
+├── .env.example
+├── .gitignore
+├── README.md
+├── CLAUDE.md
+├── .mcp.json.example
+├── run.sh
+├── run.bat
+├── backend/
+│   ├── pom.xml
+│   └── src/main/
+│       ├── java/com/student/cardadvisor/
+│       │   ├── CardAdvisorApplication.java
+│       │   ├── config/
+│       │   │   ├── AiConfig.java
+│       │   │   ├── SecurityConfig.java
+│       │   │   └── CorsConfig.java
+│       │   ├── auth/
+│       │   │   ├── AuthController.java
+│       │   │   ├── AuthService.java
+│       │   │   ├── LoginRequest.java
+│       │   │   └── LoginResponse.java
+│       │   ├── cards/
+│       │   │   ├── CardCatalogService.java
+│       │   │   ├── CardCatalogController.java
+│       │   │   └── model/
+│       │   ├── recommendation/
+│       │   │   ├── RecommendationController.java
+│       │   │   ├── RecommendationService.java
+│       │   │   ├── ScoringEngine.java
+│       │   │   ├── dto/
+│       │   │   └── model/
+│       │   ├── ai/
+│       │   │   ├── ExplanationService.java
+│       │   │   ├── ExplanationPromptFactory.java
+│       │   │   └── ProviderMode.java
+│       │   ├── common/
+│       │   │   ├── ApiExceptionHandler.java
+│       │   │   ├── ErrorResponse.java
+│       │   │   └── HealthController.java
+│       │   └── util/
+│       └── resources/
+│           ├── application.yml
+│           ├── cards.json
+│           └── prompts/
+│               └── recommendation-explainer.st
+└── frontend/
+    ├── package.json
+    ├── vite.config.ts
+    └── src/
+        ├── main.tsx
+        ├── App.tsx
+        ├── api/
+        │   ├── client.ts
+        │   └── cardAdvisorApi.ts
+        ├── types/
+        │   └── api.ts
+        ├── components/
+        │   ├── LoginForm.tsx
+        │   ├── RequirementForm.tsx
+        │   ├── RecommendationList.tsx
+        │   ├── RecommendationCard.tsx
+        │   ├── CompareCards.tsx
+        │   ├── AiExplanation.tsx
+        │   └── Banner.tsx
+        ├── hooks/
+        │   └── useRecommendationFlow.ts
+        └── styles/
+            └── app.css
+
+================================================================================
+NAMING CONVENTIONS (MANDATORY)
+================================================================================
+- Java package base: com.student.cardadvisor
+- Controller classes end with Controller
+- Service classes end with Service
+- DTO classes end with Request/Response
+- Domain enums singular UpperCamelCase (e.g., SpendCategory)
+- React component files use PascalCase
+- Frontend API function names use camelCase verbs (e.g., fetchCards, postRecommend)
+- Environment variables are UPPER_SNAKE_CASE
+
+================================================================================
+PROMPT 0 — Structure lock + no-guessing contract
+================================================================================
+Use this exact prompt first:
+
+"You must build only what is explicitly defined below. Do not guess or hallucinate.
+If any requirement is unclear, ask before writing code.
+Create the exact folder/file structure specified in this playbook and no extra feature modules.
+After creating structure, print a tree and stop for validation."
+
+Validation command:
+- Windows PowerShell: `Get-ChildItem -Recurse | Select-Object FullName`
+- macOS/Linux: `find . -maxdepth 6 -print`
+
+================================================================================
+PROMPT 1 — Initialize the project scaffold (with commands)
+================================================================================
+You are building a small production-quality full-stack demo from scratch in the current empty folder.
+
+Create the exact structure below, with the exact names and paths. Do not invent extra modules or rename anything.
+
+```text
+.
+├── .env.example
+├── .gitignore
+├── README.md
+├── CLAUDE.md
+├── .mcp.json.example
+├── run.sh
+├── run.bat
+├── backend/
+│   ├── pom.xml
+│   └── src/main/
+│       ├── java/com/student/cardadvisor/
+│       │   ├── CardAdvisorApplication.java
+│       │   ├── config/
+│       │   │   ├── AiConfig.java
+│       │   │   ├── SecurityConfig.java
+│       │   │   └── CorsConfig.java
+│       │   ├── auth/
+│       │   │   ├── AuthController.java
+│       │   │   ├── AuthService.java
+│       │   │   ├── LoginRequest.java
+│       │   │   └── LoginResponse.java
+│       │   ├── cards/
+│       │   │   ├── CardCatalogService.java
+│       │   │   ├── CardCatalogController.java
+│       │   │   └── model/
+│       │   ├── recommendation/
+│       │   │   ├── RecommendationController.java
+│       │   │   ├── RecommendationService.java
+│       │   │   ├── ScoringEngine.java
+│       │   │   ├── dto/
+│       │   │   └── model/
+│       │   ├── ai/
+│       │   │   ├── ExplanationService.java
+│       │   │   ├── ExplanationPromptFactory.java
+│       │   │   └── ProviderMode.java
+│       │   ├── common/
+│       │   │   ├── ApiExceptionHandler.java
+│       │   │   ├── ErrorResponse.java
+│       │   │   └── HealthController.java
+│       │   └── util/
+│       └── resources/
+│           ├── application.yml
+│           ├── cards.json
+│           └── prompts/
+│               └── recommendation-explainer.st
+└── frontend/
+    ├── package.json
+    ├── vite.config.ts
+    └── src/
+        ├── main.tsx
+        ├── App.tsx
+        ├── api/
+        │   ├── client.ts
+        │   └── cardAdvisorApi.ts
+        ├── types/
+        │   └── api.ts
+        ├── components/
+        │   ├── LoginForm.tsx
+        │   ├── RequirementForm.tsx
+        │   ├── RecommendationList.tsx
+        │   ├── RecommendationCard.tsx
+        │   ├── CompareCards.tsx
+        │   ├── AiExplanation.tsx
+        │   └── Banner.tsx
+        ├── hooks/
+        │   └── useRecommendationFlow.ts
+        └── styles/
+            └── app.css
+```
+
+Rules:
+- Keep all API keys out of committed files.
+- Add .env and build artifacts to .gitignore.
+- README must include "Demo only. Not financial advice."
+
+Required commands:
+- Windows:
+  - `mkdir backend,frontend`
+  - `ni .gitignore,.env.example,README.md,CLAUDE.md,.mcp.json.example,run.bat,run.sh -ItemType File`
+- macOS/Linux:
+  - `mkdir -p backend frontend`
+  - `touch .gitignore .env.example README.md CLAUDE.md .mcp.json.example run.sh run.bat`
+
+Check commands:
+- Windows: `Get-ChildItem -Recurse | Select-Object FullName`
+- macOS/Linux: `find . -maxdepth 6 -print`
+- Secret check: `git grep -n "sk-|AIza|ghp_"` must return nothing.
+
+================================================================================
+PROMPT 2 — Setup secure MCP config template
+================================================================================
+Create `.mcp.json.example` at repo root with GitHub MCP server configuration template only.
+
+Requirements:
+- Use environment variable placeholder for token, never inline real PAT.
+- Include comments/instructions in README to copy this to `.mcp.json` locally.
+- Add `.mcp.json` to `.gitignore`.
+
+Expected template keys:
+- server type=http
+- url=https://api.githubcopilot.com/mcp/
+- header Authorization: Bearer ${GITHUB_PAT}
+
+Check:
+- `.mcp.json.example` exists.
+- `.mcp.json` is ignored.
+
+================================================================================
+PROMPT 3 — Write CLAUDE.md ground rules
+================================================================================
+Create `CLAUDE.md` with project-specific implementation guardrails:
+
+1) Scope lock:
+   - In scope: login, profile form, deterministic ranking, AI explanation, compare top 2, localhost run scripts.
+   - Out of scope: payment integrations, real-time bank APIs, admin portal, production auth complexity.
+
+2) Architecture lock:
+   - Ranking and eligibility are backend deterministic logic only.
+   - LLM can only explain results; cannot alter scores/rank order.
+
+3) Security/data lock:
+   - Demo dataset only.
+   - Secrets server-side only.
+   - No secrets in logs.
+
+4) Execution lock:
+   - Implement step-by-step; validate each step before moving on.
+   - Keep code simple and readable; avoid speculative features.
+
+Check:
+- `CLAUDE.md` exists and includes all four locks.
+
+================================================================================
+PROMPT 4 — Initialize SpecKit workflow tools (with exact commands)
+================================================================================
+Install and initialize required planning tools.
+
+Tasks:
+1) install uv if missing
+2) install spec-kit CLI using uv tool install
+3) initialize SpecKit in this repo
+4) ensure skills needed for specify/plan/tasks/analyze/converge are available
+
+Do not implement app code yet. Only planning workflow setup.
+
+Required commands (run in order):
+1) Check/install uv
+   - Windows PowerShell:
+     - `uv --version`
+     - if missing: `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
+   - macOS/Linux:
+     - `uv --version`
+     - if missing: `curl -LsSf https://astral.sh/uv/install.sh | sh`
+2) Install SpecKit CLI:
+   - `uv tool install specify-cli`
+3) Verify install:
+   - `specify --help`
+4) Initialize SpecKit in repo:
+   - `specify init`
+5) Install skills helper:
+   - `npx skills add vercel-labs/skills@find-skills`
+
+Check commands:
+- `specify --help`
+- `Get-ChildItem .specify -Recurse` (Windows) or `find .specify -maxdepth 5 -print` (macOS/Linux)
+
+================================================================================
+PROMPT 5 — Create constitution (non-negotiables)
+================================================================================
+Write constitution with clear, testable principles:
+1) Deterministic scoring authority in backend
+2) LLM explanation-only role
+3) Demo-data transparency (banner + disclaimer)
+4) Secret safety (server-only keys, no leaks)
+5) Simplicity and time-boxing (2-day completion)
+6) Validation-first (tests/checks for each milestone)
+
+Output:
+- constitution file under spec workflow location
+
+Check:
+- Principles are explicit and enforceable.
+
+================================================================================
+PROMPT 6 — Create PRD/spec from idea
+================================================================================
+Create product spec for "AI Credit Card Recommender (Demo)".
+
+Must include:
+- user persona (student demo user),
+- core user journey,
+- functional requirements,
+- non-functional constraints (localhost, speed, reliability),
+- in-scope/out-of-scope,
+- acceptance criteria (minimum 8 measurable points).
+
+Add mandatory acceptance criteria:
+- Form submission returns ranked cards within 2 seconds (excluding LLM latency)
+- ineligible cards are excluded
+- explanation is shown for top recommendations
+- compare top 2 works
+- disclaimer visible on results page
+
+Check:
+- Spec has measurable acceptance criteria and clear exclusions.
+
+================================================================================
+PROMPT 7 — Generate technical plan + data model + API contracts
+================================================================================
+Create detailed plan with:
+1) architecture diagram (text form)
+2) module responsibilities
+3) data model definitions
+4) API contracts
+5) error handling conventions
+6) local run strategy
+
+Data model (minimum):
+- CardProfile (cardId, provider, annualFee, minIncome, spendCategoryWeights, benefits, loungeAccess, feeWaiverRule)
+- UserPreference (income, spendFocus, feeLimit, wantsLounge, preferredBenefit)
+- RecommendationResult (cardId, score, eligibility, reasons[], aiExplanation)
+
+API contracts:
+- POST /api/login
+- GET /api/cards
+- POST /api/recommend
+- POST /api/compare (optional but preferred)
+- GET /api/health
+
+Check:
+- Every API has request/response schema and status codes.
+
+================================================================================
+PROMPT 8 — Create actionable tasks list
+================================================================================
+Generate tasks grouped by day and dependency order.
+
+Constraints:
+- 2-day schedule
+- each task 30–120 minutes
+- include explicit "done criteria" per task
+- include test task next to implementation task
+
+Minimum task groups:
+- Foundation
+- Backend core
+- AI integration
+- Frontend UI
+- Integration and polishing
+
+Check:
+- No orphan tasks; sequence is executable end-to-end.
+
+================================================================================
+PROMPT 9 — Backend scaffolding implementation (with exact commands)
+================================================================================
+Implement backend skeleton in `backend/`:
+- Maven project for Java 21 + Spring Boot 4.1.x
+- dependencies: web, validation, security, spring-ai, test
+- package structure exactly as required
+- health endpoint
+- global exception handler
+- CORS configured for frontend local URL
+
+Also create:
+- `application.yml` with env-first config
+- clear startup error if provider key missing for selected provider
+
+Environment config keys:
+- AI_PROVIDER_MODE=google|anthropic
+- GOOGLE_AI_STUDIO_API_KEY
+- ANTHROPIC_API_KEY
+- CHAT_MODEL
+- SERVER_PORT
+
+Required commands:
+- `cd backend`
+- `mvn -v` (confirm Java 21 is active)
+- create Spring project files and package structure per this playbook
+- `mvn -q -B -DskipTests package`
+
+Check:
+- build command exits success
+- `java -version` shows 21
+
+================================================================================
+PROMPT 10 — Implement deterministic recommendation engine
+================================================================================
+Implement `cards.json` + scoring engine.
+
+Rules:
+- Use 8 fictional cards from 3 fictional banks.
+- Eligibility gate first (min income, mandatory conditions).
+- Score only eligible cards using weighted criteria:
+  annual fee fit (20), spend category match (30), preferred benefit (25), lounge requirement (15), waiver achievability (10)
+- Max score = 100
+- Return top 3 with score breakdown
+
+Do not call LLM in this step.
+
+Check:
+- Unit tests validate at least 5 profile scenarios.
+- Ineligible cards never appear in ranked output.
+
+================================================================================
+PROMPT 11 — Add AI explanation service (explanation-only)
+================================================================================
+Implement ExplanationService with Spring AI.
+
+Prompt contract:
+- Input: user profile + top 3 cards + score breakdown only
+- Output: concise explanation per card
+- Must never change score/rank
+- Include safety line: "Demo recommendation only, not financial advice."
+
+Create prompt template file:
+- `backend/src/main/resources/prompts/recommendation-explainer.st`
+
+Provider behavior:
+- AI_PROVIDER_MODE selects Google or Anthropic
+- if selected provider key missing, fail startup with clear message
+
+Check:
+- Integration test verifies explanation text is present and ranking unchanged.
+
+================================================================================
+PROMPT 12 — Implement backend APIs
+================================================================================
+Implement controllers and DTO validation:
+- POST /api/login (demo login success/failure)
+- GET /api/cards (catalog)
+- POST /api/recommend (profile -> ranked + explanation)
+- POST /api/compare (compare 2 selected cards)
+- GET /api/health
+
+Best practices:
+- Request validation annotations
+- RFC7807-like error response shape
+- no stack traces or secrets in client error payloads
+
+Check:
+- `mvn test` passes with controller + service coverage for core flow.
+
+================================================================================
+PROMPT 13 — Frontend scaffold and API integration (with exact commands)
+================================================================================
+Implement React app in `frontend/`:
+- strict TS config
+- Vite proxy `/api` -> backend port
+- components:
+  LoginForm
+  RequirementForm
+  RecommendationList
+  RecommendationCard
+  AiExplanation
+  CompareCards
+  Banner (demo disclaimer)
+
+Behavior:
+- login first
+- submit form
+- render ranked cards with scores + explanations
+- compare top 2 cards
+- show loading and error states
+
+Required commands:
+- `npm create vite@latest frontend -- --template react-ts`
+- `cd frontend`
+- `npm install`
+- `npm run build`
+
+Check:
+- build succeeds
+- strict TypeScript compile has zero errors
+
+================================================================================
+PROMPT 14 — Local deployment scripts (localhost run) with verification commands
+================================================================================
+Create root scripts:
+- `run.sh` for mac/linux
+- `run.bat` for windows
+
+Script behavior:
+1) start backend
+2) wait until backend health endpoint is ready
+3) start frontend
+4) open browser to frontend URL automatically
+5) print stop instructions
+
+Ports:
+- backend default 8085
+- frontend default 5173
+
+Check commands:
+- Windows: `.\run.bat`
+- macOS/Linux: `chmod +x run.sh && ./run.sh`
+- Health check:
+  - `curl http://localhost:8085/api/health`
+- Frontend check:
+  - open `http://localhost:5173`
+
+================================================================================
+PROMPT 15 — Final QA, docs, and demo script
+================================================================================
+Update README with:
+- prerequisites
+- env setup
+- start commands
+- test commands
+- troubleshooting
+- demo walk-through with sample inputs
+
+Add sample demo scenario:
+- income: 70000
+- spend focus: travel
+- fee limit: 1000
+- lounge required: yes
+- preferred benefit: cashback
+
+Expected demo output:
+- ranked top 3 cards with deterministic scores
+- explanation under each
+- compare top 2
+- disclaimer visible
+
+Final checks:
+- backend tests pass
+- frontend build passes
+- local run script works end-to-end
+- no real secrets committed
+
+================================================================================
+================================================================================
+PROMPT 16 — Post-build UX clarity refinements (required if reviewer feedback arrives)
+================================================================================
+Apply the following UX/content fixes without changing core ranking logic:
+
+1) Form defaults and placeholders
+- Do not prefill numeric/text inputs with live values by default.
+- Use placeholders (light gray hints) for sample values instead:
+  - Income placeholder: `e.g. 70000`
+  - Monthly spend placeholder: `e.g. 25000`
+  - Fee limit placeholder: `e.g. 1000`
+  - Preferred benefit placeholder: `e.g. cashback`
+- Keep one optional "Load demo values" button if needed.
+
+2) Label clarity
+- Rename `Lounge required` to `Airport lounge required?`
+
+3) Card identity and naming
+- Do not show card IDs as primary names in UI.
+- Show display names like:
+  - `Asia Travel Card (Platinum)`
+  - `Asia Daily Card (Silver)`
+  - `Harbor Rewards Card (Black)`
+- Include bank/provider name as a subtitle.
+- Keep technical `cardId` hidden or secondary (small text).
+
+4) Benefits presentation (human-readable)
+- Replace vague score-only lines such as `Lounge 12/12` with explicit benefit text:
+  - `Airport lounge: Domestic 2/quarter, International 4/quarter`
+- Some cards must show `International 0/quarter` where applicable.
+- Add reward rate text:
+  - `Reward points: 4 points per ₹100 spend` (or per local currency unit used in app).
+
+5) Remove opaque score fragments from card body
+- Do not show unclear fragments like `34/40` in main card summary.
+- Keep total score visible if needed (`94/100`), but explain it in plain language:
+  - `Strong travel match, within fee limit, includes lounge access, and waiver is reachable.`
+
+6) Comparison clarity
+- Comparison section must explain criteria in words, not only raw numbers.
+- Show rows like:
+  - Annual fee
+  - Reward points rate
+  - Domestic lounge visits
+  - International lounge visits
+  - Fee waiver threshold
+  - Best for (travel/shopping/etc.)
+- Add one-line recommendation at bottom: `Choose X if your priority is Y`.
+
+7) Explanation behavior
+- Each recommended card should show a friendly explanation paragraph.
+- If LLM fails, show fallback deterministic explanation from backend reasons:
+  - Example: `Best for travel focus with strong travel rewards and lounge access; fee is within your limit.`
+- Never leave the explanation area blank.
+
+Implementation notes:
+- Update data model in `cards.json` to include explicit fields used by UI:
+  - `displayName`, `bankName`, `tier`, `rewardPointsPer100`, `loungeDomesticPerQuarter`, `loungeInternationalPerQuarter`
+- Keep backward compatibility with existing scoring fields.
+- Add/adjust frontend types and rendering accordingly.
+
+Check commands:
+- Backend tests: `cd backend && mvn test`
+- Frontend tests/build:
+  - `cd frontend && npm test`
+  - `npm run build`
+- Manual check in browser:
+  - form shows placeholders, not prefilled values
+  - label reads `Airport lounge required?`
+  - cards show names/benefits in plain language
+  - explanation appears for each card (LLM or fallback)
+  - compare section is understandable without developer context
+
+================================================================================
+OPTIONAL PROMPT 17 — Cloud deployment only if evaluator asks
+================================================================================
+If and only if cloud hosting is required:
+- deploy frontend to Vercel
+- deploy backend to Render/Railway
+- set env variables in provider dashboard
+- verify CORS and base URL config
+
+Otherwise skip this prompt and keep localhost deployment as final.
+
+================================================================================
+END OF PLAYBOOK
+================================================================================

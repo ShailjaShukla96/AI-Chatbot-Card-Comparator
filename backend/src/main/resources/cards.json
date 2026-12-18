@@ -1,0 +1,205 @@
+[
+  {
+    "cardId": "CARD-001",
+    "provider": "Alder Bank",
+    "name": "Alder Voyager",
+    "annualFee": 695,
+    "minIncome": 60000,
+    "spendCategoryWeights": {
+      "travel": 0.9,
+      "shopping": 0.3,
+      "dining": 0.5,
+      "fuel": 0.1,
+      "groceries": 0.2,
+      "online": 0.4
+    },
+    "benefits": [
+      "points",
+      "travel insurance"
+    ],
+    "loungeAccess": true,
+    "waiverThreshold": 120000,
+    "tier": "Premium",
+    "loungeDomesticVisits": 6,
+    "loungeInternationalVisits": 2,
+    "rewardPointsPerHundred": 2
+  },
+  {
+    "cardId": "CARD-002",
+    "provider": "Alder Bank",
+    "name": "Alder Cashline",
+    "annualFee": 0,
+    "minIncome": 30000,
+    "spendCategoryWeights": {
+      "travel": 0.2,
+      "shopping": 0.6,
+      "dining": 0.5,
+      "fuel": 0.7,
+      "groceries": 0.8,
+      "online": 0.6
+    },
+    "benefits": [
+      "cashback",
+      "fuel discount"
+    ],
+    "loungeAccess": false,
+    "waiverThreshold": null,
+    "tier": "Standard",
+    "loungeDomesticVisits": 0,
+    "loungeInternationalVisits": 0,
+    "rewardPointsPerHundred": 1
+  },
+  {
+    "cardId": "CARD-003",
+    "provider": "Alder Bank",
+    "name": "Alder Summit Plus",
+    "annualFee": 1495,
+    "minIncome": 100000,
+    "spendCategoryWeights": {
+      "travel": 1.0,
+      "shopping": 0.4,
+      "dining": 0.6,
+      "fuel": 0.2,
+      "groceries": 0.1,
+      "online": 0.3
+    },
+    "benefits": [
+      "points",
+      "travel insurance",
+      "lounge access"
+    ],
+    "loungeAccess": true,
+    "waiverThreshold": 600000,
+    "tier": "Super Premium",
+    "loungeDomesticVisits": 12,
+    "loungeInternationalVisits": 6,
+    "rewardPointsPerHundred": 3
+  },
+  {
+    "cardId": "CARD-004",
+    "provider": "Harbor Credit",
+    "name": "Harbor Everyday",
+    "annualFee": 99,
+    "minIncome": 25000,
+    "spendCategoryWeights": {
+      "travel": 0.3,
+      "shopping": 0.5,
+      "dining": 0.4,
+      "fuel": 0.3,
+      "groceries": 0.9,
+      "online": 0.5
+    },
+    "benefits": [
+      "cashback",
+      "grocery rewards"
+    ],
+    "loungeAccess": false,
+    "waiverThreshold": 60000,
+    "tier": "Entry",
+    "loungeDomesticVisits": 0,
+    "loungeInternationalVisits": 0,
+    "rewardPointsPerHundred": 1
+  },
+  {
+    "cardId": "CARD-005",
+    "provider": "Harbor Credit",
+    "name": "Harbor Journey",
+    "annualFee": 450,
+    "minIncome": 50000,
+    "spendCategoryWeights": {
+      "travel": 0.8,
+      "shopping": 0.2,
+      "dining": 0.6,
+      "fuel": 0.3,
+      "groceries": 0.1,
+      "online": 0.2
+    },
+    "benefits": [
+      "cashback",
+      "travel insurance"
+    ],
+    "loungeAccess": true,
+    "waiverThreshold": 180000,
+    "tier": "Premium",
+    "loungeDomesticVisits": 4,
+    "loungeInternationalVisits": 4,
+    "rewardPointsPerHundred": 2
+  },
+  {
+    "cardId": "CARD-006",
+    "provider": "Harbor Credit",
+    "name": "Harbor Dine",
+    "annualFee": 250,
+    "minIncome": 45000,
+    "spendCategoryWeights": {
+      "travel": 0.4,
+      "shopping": 0.2,
+      "dining": 1.0,
+      "fuel": 0.1,
+      "groceries": 0.3,
+      "online": 0.3
+    },
+    "benefits": [
+      "dining rewards",
+      "cashback"
+    ],
+    "loungeAccess": false,
+    "waiverThreshold": 150000,
+    "tier": "Standard",
+    "loungeDomesticVisits": 0,
+    "loungeInternationalVisits": 0,
+    "rewardPointsPerHundred": 2
+  },
+  {
+    "cardId": "CARD-007",
+    "provider": "Crescent Financial",
+    "name": "Crescent Premier",
+    "annualFee": 2500,
+    "minIncome": 150000,
+    "spendCategoryWeights": {
+      "travel": 0.9,
+      "shopping": 0.5,
+      "dining": 0.7,
+      "fuel": 0.2,
+      "groceries": 0.2,
+      "online": 0.4
+    },
+    "benefits": [
+      "points",
+      "lounge access",
+      "travel insurance",
+      "cashback"
+    ],
+    "loungeAccess": true,
+    "waiverThreshold": 900000,
+    "tier": "Super Premium",
+    "loungeDomesticVisits": 8,
+    "loungeInternationalVisits": 4,
+    "rewardPointsPerHundred": 4
+  },
+  {
+    "cardId": "CARD-008",
+    "provider": "Crescent Financial",
+    "name": "Crescent Online",
+    "annualFee": 0,
+    "minIncome": 20000,
+    "spendCategoryWeights": {
+      "travel": 0.1,
+      "shopping": 0.5,
+      "dining": 0.3,
+      "fuel": 0.2,
+      "groceries": 0.4,
+      "online": 1.0
+    },
+    "benefits": [
+      "online discount",
+      "cashback"
+    ],
+    "loungeAccess": false,
+    "waiverThreshold": null,
+    "tier": "Standard",
+    "loungeDomesticVisits": 0,
+    "loungeInternationalVisits": 0,
+    "rewardPointsPerHundred": 1
+  }
+]

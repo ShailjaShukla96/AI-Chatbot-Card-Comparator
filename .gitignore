@@ -1,0 +1,10 @@
+# Secrets - never commit
+.env
+
+# Build artifacts
+backend/target/
+frontend/node_modules/
+frontend/dist/
+
+# Local MCP config (may hold credentials)
+.mcp.json
